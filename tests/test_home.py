@@ -1420,6 +1420,23 @@ async def test_proof_hub_evidence_lists_and_draft_stripping(c):
         f"before={before} after={after} strip_ok={strip_ok} strict_ok={strict_ok} lint={lint.returncode} {lint.stdout.strip()[-160:]!r} errors={_real_errors(c)!r}",
     )
 
+
+async def test_proof_hub_answer_links_render(c):
+    """A published answer's outbound links ({label, href} in evidence.json) render as anchors in
+    its actions row, every one https, opening in a new tab with rel=noopener."""
+    with open(os.path.join(ROOT, "evidence.json"), encoding="utf-8") as f:
+        answers = json.load(f).get("answers", [])
+    expected = sum(len(a.get("links") or []) for a in answers)
+    await c.goto(BASE + "/proof-hub.html", clear_storage=True)
+    await _wait_for(c, "document.querySelectorAll('#answers .bsc-ev-card').length > 0")
+    probe = json.loads(await c.eval(
+        "JSON.stringify((function(){var ls=[].slice.call(document.querySelectorAll('#answers a.bsc-ev-link'));"
+        "return {n:ls.length,safe:ls.every(function(a){return a.target==='_blank'&&/noopener/.test(a.rel)&&/^https:\\/\\//.test(a.href);})};})())"))
+    ok = expected > 0 and probe["n"] == expected and probe["safe"]
+    return ("Published answers render their outbound links as https new-tab anchors", ok,
+            f"{probe['n']}/{expected} links rendered, safe={probe['safe']}")
+
+
 TESTS = [
     test_page_loads_clean,
     test_fx_panel_renders,
@@ -1481,6 +1498,7 @@ TESTS = [
     test_fit_check_scores_a_posting_and_names_gaps,
     test_verified_chip_runs_live_checks,
     test_proof_hub_evidence_lists_and_draft_stripping,
+    test_proof_hub_answer_links_render,
 ]
 
 

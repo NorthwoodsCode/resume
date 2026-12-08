@@ -16,6 +16,9 @@ TECHNICAL SKILLS
 CERTIFICATIONS
 - AWS Certified Solutions Architect - Associate (SAA-C03) | HashiCorp Terraform Associate (003) | AWS Certified Cloud Practitioner (CLF-C01)
 
+PROJECTS
+- fundamentals (github.com/NorthwoodsCode/fundamentals): public teaching reference of runnable, tested programming concepts (SOLID, design patterns, event-driven architecture, contract-first OpenAPI, concurrency, a four-role AI coding workflow); Python 3.12, standard library only; tests run in CI on Python 3.12 and 3.13
+
 EXPERIENCE
 Milwaukee Tool - Senior Software Engineer | Digital IoT Service | 2025-Present | Remote, WI
 - Delivered a greenfield secure IoT device-provisioning solution (Python CLI plus supporting APIs) that automated device registration, certificate generation, and bootstrapping across dev, test, and prod.

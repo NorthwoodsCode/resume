@@ -806,9 +806,13 @@
           if(ref.indexOf('case:') === 0) return caseLink(ref.slice(5));
           return '<button type="button" data-receipt="' + escapeHtml(ref) + '">Receipt: ' + escapeHtml(ref) + '</button>';
         }).join('');
+        // Optional outbound links ({label, href}), for answers whose evidence lives off-site.
+        var links = (a.links || []).map(function(l){
+          return '<a class="bsc-ev-link" href="' + escapeHtml(l.href) + '" target="_blank" rel="noopener">' + escapeHtml(l.label) + ' \u2197</a>';
+        }).join('');
         return '<article class="bsc-ev-card" id="answer-' + escapeHtml(a.id) + '">' +
           '<h3>' + escapeHtml(a.q) + draftBadge(a) + '</h3><p>' + escapeHtml(a.a) + '</p>' +
-          '<div class="bsc-ev-actions"><button type="button" data-bsc-copy-answer="' + escapeHtml(a.id) + '">Copy answer</button>' + refs + '</div></article>';
+          '<div class="bsc-ev-actions"><button type="button" data-bsc-copy-answer="' + escapeHtml(a.id) + '">Copy answer</button>' + refs + links + '</div></article>';
       }
     };
     function renderLists(d){
@@ -847,7 +851,11 @@
       var card = btn.closest('article');
       var q = card ? card.querySelector('h3').textContent.replace(/\s*DRAFT\s*$/, '').trim() : '';
       var a = card ? card.querySelector('p').textContent.trim() : '';
-      copyText(q + '\n' + a).then(function(ok){ toast(ok ? 'Answer copied' : COPY_FAIL); });
+      // Outbound links ride along as "label: url" lines so the pasted answer keeps its pointers.
+      var links = card ? Array.prototype.map.call(card.querySelectorAll('a.bsc-ev-link'), function(l){
+        return l.textContent.replace(/\s*\u2197\s*$/, '').trim() + ': ' + l.href;
+      }).join('\n') : '';
+      copyText(q + '\n' + a + (links ? '\n' + links : '')).then(function(ok){ toast(ok ? 'Answer copied' : COPY_FAIL); });
     });
   })();
 
