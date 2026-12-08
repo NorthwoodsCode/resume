@@ -250,6 +250,26 @@
       "q": "Location, remote, start date, compensation?",
       "a": "TODO: Wisconsin, remote-first; start date or notice period; how you want to talk about compensation.",
       "evidence": []
+    },
+    {
+      "id": "public-code",
+      "q": "Is there public code I can read?",
+      "a": "Yes. fundamentals is a public teaching reference I maintain on GitHub: seven runnable, tested concepts in one small shop domain (SOLID, Strategy, object-oriented design, event-driven architecture, contract-first OpenAPI, race conditions, and a four-role AI coding workflow), Python 3.12 with the standard library only, tests run in CI on 3.12 and 3.13. Start with the four-role workflow, then open a merged pull request to see the Reviewer role's findings and how they were fixed before merge. Employer code stays private.",
+      "evidence": [],
+      "links": [
+        {
+          "label": "fundamentals on GitHub",
+          "href": "https://github.com/NorthwoodsCode/fundamentals"
+        },
+        {
+          "label": "The 4-agent coding workflow",
+          "href": "https://github.com/NorthwoodsCode/fundamentals/tree/main/workflows/four_agent_coding"
+        },
+        {
+          "label": "A reviewed pull request",
+          "href": "https://github.com/NorthwoodsCode/fundamentals/pull/2"
+        }
+      ]
     }
   ]
 }

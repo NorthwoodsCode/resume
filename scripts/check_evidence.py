@@ -8,7 +8,8 @@ Checks:
     that exists (so a number can never claim a receipt it does not have);
   - every receipt is referenced by at least one page (warning only);
   - non-draft decisions, incidents and answers carry their required fields, and
-    answer evidence references resolve to a receipt id or "case:<slug>";
+    answer evidence references resolve to a receipt id or "case:<slug>", and
+    answer links carry a label and an https href;
   - the optional payload sample's byte counts match the numbers it states;
   - with --strict (used after strip_drafts.py in the build), no draft entries or
     author notes remain.
@@ -139,6 +140,10 @@ def main(argv):
                     errors.append(f"answer {a.get('id', '?')}: unknown case reference {ref!r}")
             elif ref not in receipts:
                 errors.append(f"answer {a.get('id', '?')}: unknown receipt reference {ref!r}")
+        for link in a.get("links") or []:
+            ok = isinstance(link, dict) and link.get("label") and str(link.get("href", "")).startswith("https://")
+            if not ok:
+                errors.append(f"answer {a.get('id', '?')}: each link needs a label and an https href")
 
     # Payload sample: the byte counts are checked, not trusted.
     payload = data.get("payload")
