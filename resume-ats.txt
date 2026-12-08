@@ -18,6 +18,7 @@ CERTIFICATIONS
 
 PROJECTS
 - fundamentals (github.com/NorthwoodsCode/fundamentals): public teaching reference of runnable, tested programming concepts (SOLID, design patterns, event-driven architecture, contract-first OpenAPI, concurrency, a four-role AI coding workflow); Python 3.12, standard library only; tests run in CI on Python 3.12 and 3.13
+- quadflow (github.com/NorthwoodsCode/quadflow): four-role AI coding orchestrator that runs Scout, Builder, QA and Reviewer as scoped Claude Code sessions; stage order, file ownership, verification and human approval enforced in code; Python 3.12, standard library only; tests run in CI; recorded live run of all four roles
 
 EXPERIENCE
 Milwaukee Tool - Senior Software Engineer | Digital IoT Service | 2025-Present | Remote, WI

@@ -254,7 +254,7 @@
     {
       "id": "public-code",
       "q": "Is there public code I can read?",
-      "a": "Yes. fundamentals is a public teaching reference I maintain on GitHub: seven runnable, tested concepts in one small shop domain (SOLID, Strategy, object-oriented design, event-driven architecture, contract-first OpenAPI, race conditions, and a four-role AI coding workflow), Python 3.12 with the standard library only, tests run in CI on 3.12 and 3.13. Start with the four-role workflow, then open a merged pull request to see the Reviewer role's findings and how they were fixed before merge. Employer code stays private.",
+      "a": "Yes. fundamentals is a public teaching reference I maintain on GitHub: seven runnable, tested concepts in one small shop domain (SOLID, Strategy, object-oriented design, event-driven architecture, contract-first OpenAPI, race conditions, and a four-role AI coding workflow), Python 3.12 with the standard library only, tests run in CI on 3.12 and 3.13. Start with the four-role workflow, then open a merged pull request to see the Reviewer role's findings and how they were fixed before merge. quadflow is that workflow running for real: a standard-library Python orchestrator that runs Scout, Builder, QA and Reviewer as scoped Claude Code sessions, with stage order, file ownership, verification and the human approval gate enforced in code rather than in prompts. It ships with a recorded live run of all four roles on a demo ticket, including each stage's handoff, the check output and the approved patch. Employer code stays private.",
       "evidence": [],
       "links": [
         {
@@ -268,6 +268,14 @@
         {
           "label": "A reviewed pull request",
           "href": "https://github.com/NorthwoodsCode/fundamentals/pull/2"
+        },
+        {
+          "label": "quadflow on GitHub",
+          "href": "https://github.com/NorthwoodsCode/quadflow"
+        },
+        {
+          "label": "quadflow's recorded live run",
+          "href": "https://github.com/NorthwoodsCode/quadflow/tree/main/docs/runs/live-demo-01"
         }
       ]
     }
