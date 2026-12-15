@@ -185,3 +185,12 @@ Verify all six pages after deploy, plus `/case/payment-portal/` and `/for/stripe
 Start with **[Signal](https://northwoodscode.github.io/resume/resume-signal.html)** or **[Proof Hub](https://northwoodscode.github.io/resume/proof-hub.html)**.
 
 If you're a recruiter, start with **[Atlas](https://northwoodscode.github.io/resume/resume-atlas.html)**.
+
+## Public site analytics
+
+The GitHub Pages site uses [Umami Cloud](https://umami.is/) for aggregate traffic. The shared portfolio dashboard groups this project under `resume`. On the live site, each eligible page load sends a pageview and a successful Proof Hub link click sends `proof-open`. The reports include browser, device and approximate location. No analytics cookies, replay, form data, query strings, URL fragments, or user identifiers supplied by the app. The browser sends normal connection metadata to Umami. The application does not require analytics to start or work.
+
+Local builds, automated browsers, offline sessions and browsers signaling Global Privacy Control or Do Not Track are excluded. To opt out on this browser across the portfolio, set `localStorage.setItem('umami.disabled', '1')` on the Pages origin and reload. Remove that key to opt back in.
+The résumé's `?plain=1` mode also excludes analytics. Home, Atlas, Signal, Proof Hub, Switchboard and Now are the only measured pages. Only a link click counts as a Proof Hub action.
+
+The locally served [Umami tracker](https://cloud.umami.is/script.js) is an unmodified MIT-licensed copy in `umami/script.js` (SHA-256 `417a0b92f86899cb94acadcfabc431f1dbff2cb8d2b131f029580e3fd26713dd`). Review changes and rerun privacy checks before replacing it. Clear the public website ID in `analytics.js` and redeploy to stop collection.

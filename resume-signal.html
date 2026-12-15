@@ -532,6 +532,13 @@
   }
 }
 </script>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script defer src="analytics.js"></script>
+  <style>
+    .site-privacy{max-width:64rem;margin:1.25rem auto;padding:0 1rem;font-size:.82rem;line-height:1.5;text-align:center}
+    .site-privacy a{color:inherit;text-decoration:underline}
+    @media print{.site-privacy{display:none}}
+  </style>
 </head>
 <body>
 <!-- Reading-progress bar: decorative, so it is hidden from assistive tech -->
@@ -704,6 +711,7 @@
 
 </section>
 </main>
+  <p class="site-privacy">Umami counts pageviews and Proof Hub link clicks without cookies. Pasted text stays in your browser. <a href="?plain=1">Open without analytics</a>.</p>
 </div>
 <!-- Toast: live region the script fills to confirm copy and reset actions -->
 <div aria-live="polite" class="toast" id="toast" role="status"></div>

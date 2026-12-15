@@ -543,6 +543,8 @@
       a[href^="http"]:after{content:" (" attr(href) ")";font-size:9pt}
     }
   </style>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <script defer src="analytics.js"></script>
 </head>
 <body>
   <a class="skip" href="#start">Skip to resume routing</a>
@@ -818,7 +820,7 @@
 
     <!-- Footer: privacy statement -->
     <footer>
-      <p style="margin:0">Private by default: no analytics, no cookies, no session replay, no ad tracking. Theme choice is stored locally in the browser only.</p>
+      <p style="margin:0">Umami counts pageviews and Proof Hub link clicks without cookies. Pasted text stays in your browser. <a href="?plain=1">Open without analytics</a>. Theme choice is stored locally in the browser only.</p>
     </footer>
   </main>
 

@@ -67,6 +67,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  // Keep optional analytics out of offline caches.
+  if (url.href === self.registration.scope + 'analytics.js' || url.href.startsWith(self.registration.scope + 'umami/')) return;
   const isNav = req.mode === 'navigate';
   const key = cacheKey(req);
   event.respondWith(
