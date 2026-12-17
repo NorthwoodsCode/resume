@@ -153,7 +153,8 @@ Content is intentionally repeated across pages so each mode stays optimized for 
 After editing, verify:
 
 - [ ] `python3 scripts/check_evidence.py` passes
-- [ ] `python3 tests/test_home.py` from the repo root — all 60 functional tests pass (eleven emulate a phone; seven cover the reach features, including a real offline run; five cover the Embers backdrop; six cover receipts, the fit check, the live checks and the evidence lists)
+- [ ] `python3 tests/test_home.py` from the repo root — every functional test passes (they include phone emulation, the reach features with a real offline run, the Embers backdrop, receipts, the fit check, the live checks and the evidence lists)
+- [ ] `node --test tests/analytics.test.mjs` — the analytics privacy tests pass
 - [ ] Home loads and routes correctly; `?plain=1` fallback works
 - [ ] FX panel toggles each persist + visibly turn the corresponding effect on/off
 - [ ] Signal presets open with the right focus areas active

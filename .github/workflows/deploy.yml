@@ -39,6 +39,17 @@ jobs:
       - name: Lint evidence.json against the pages
         run: python3 scripts/check_evidence.py
 
+      # The real analytics tracker runs in a simulated document: one clean
+      # pageview, nothing on other hosts, opt-out, automation or plain mode.
+      # No network is used.
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Analytics privacy tests
+        run: node --test tests/analytics.test.mjs
+
       # --report writes the run as JSON. The build job publishes it as
       # tests-latest.json, which Home's "Verified" chip reads.
       - name: Run UI test suite (headless Chrome via CDP)
