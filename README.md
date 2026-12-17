@@ -1,12 +1,18 @@
 # Brandon S. Clark — Audience-Routed Resume Site
 
+[![Deploy to GitHub Pages](https://github.com/NorthwoodsCode/resume/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/NorthwoodsCode/resume/actions/workflows/deploy.yml)
+
 > Not one resume. A system. Built for the way people actually hire.
+
+**Live site:** [northwoodscode.github.io/resume](https://northwoodscode.github.io/resume/)
+
+**Public code:** [fundamentals](https://github.com/NorthwoodsCode/fundamentals) (teaching reference), [quadflow](https://github.com/NorthwoodsCode/quadflow) (four-role AI coding orchestrator), [dealer-quote-to-order](https://github.com/NorthwoodsCode/dealer-quote-to-order) (spec-first .NET and React proof of concept), [AI-Cyber-Defense-Accelerator](https://github.com/NorthwoodsCode/AI-Cyber-Defense-Accelerator) ([live demo](https://northwoodscode.github.io/ai-cyber-defense-accelerator/), fictional data).
+
+[![Home page preview](og-image.png)](https://northwoodscode.github.io/resume/)
 
 Most resume sites force every reader through the same generic page. This one routes them to the version that fits how they actually evaluate candidates — and it does it in plain static HTML with no framework and no build step.
 
 **Senior Software Engineer — AWS Backend / Cloud Platform.** Five years at Milwaukee Tool building serverless APIs, platform tooling, and data foundations. Prior: $85M payment portal, 1,200-hour automation, and full-stack product work across fintech and public sector.
-
-**Live site:** [northwoodscode.github.io/resume](https://northwoodscode.github.io/resume/)
 
 ---
 
@@ -33,7 +39,7 @@ This repo solves that without making the candidate rewrite five separate resumes
 The design principles:
 
 - **Reader-first, not author-first.** Each mode is optimized for one specific audience, not for the convenience of maintaining a single file.
-- **No framework tax.** Every page is standalone HTML, CSS, and vanilla JS — readable, forkable, and deployable to GitHub Pages in one push.
+- **No framework tax.** Every page is standalone HTML, CSS, and vanilla JS — readable, reusable under the MIT license (code only, see [License](#license)), and deployable to GitHub Pages in one push.
 - **Depth on demand.** The Home and Switchboard pages explain where to go. Atlas gives a fast signal. Signal and Proof Hub reward closer reads.
 
 ---
@@ -194,3 +200,7 @@ Local builds, automated browsers, offline sessions and browsers signaling Global
 The résumé's `?plain=1` mode also excludes analytics. Home, Atlas, Signal, Proof Hub, Switchboard and Now are the only measured pages. Only a link click counts as a Proof Hub action.
 
 The locally served [Umami tracker](https://cloud.umami.is/script.js) is an unmodified MIT-licensed copy in `umami/script.js` (SHA-256 `417a0b92f86899cb94acadcfabc431f1dbff2cb8d2b131f029580e3fd26713dd`). Review changes and rerun privacy checks before replacing it. Clear the public website ID in `analytics.js` and redeploy to stop collection.
+
+## License
+
+The code (HTML, CSS, JavaScript, the Python scripts and the tests) is released under the [MIT license](LICENSE). The resume content is not licensed for reuse: the text, numbers and receipts (`evidence.json`, `cases.json`, `companies.json`, `resume-ats.txt`, the page copy), the contact details and vCard, the QR code, and the images are all rights reserved. `umami/script.js` is an unmodified third-party MIT-licensed file and stays under its own license.
